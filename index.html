@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Use of English Ultimate Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:nth-child(even) { background-color: #f9fafb; }
+        tr:hover { background-color: #f0f9ff; transition: 0.2s; }
+        .tab-btn.active {
+            color: #4f46e5;
+            border-bottom: 3px solid #4f46e5;
+            font-weight: 600;
+        }
+        .tab-btn {
+            color: #64748b;
+            font-weight: 500;
+        }
+        .tab-btn:hover { color: #334155; }
+        
+        /* Smooth fade for tab content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="glass-header sticky top-0 z-50 py-0 px-6 shadow-sm">
+        <div class="max-w-6xl mx-auto pt-4">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+                        <span>🎓</span> B2 Use of English Guide
+                    </h1>
+                    <p class="text-xs md:text-sm text-slate-500">Master Parts 1–4 of the Cambridge FCE Exam</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex space-x-6 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn active pb-3 px-2 whitespace-nowrap transition-all">Part 1: Collocations</button>
+                <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn pb-3 px-2 whitespace-nowrap transition-all">Part 2: Grammar Cloze</button>
+                <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn pb-3 px-2 whitespace-nowrap transition-all">Part 3: Word Formation</button>
+                <button onclick="switchTab('part4')" id="tab-part4" class="tab-btn pb-3 px-2 whitespace-nowrap transition-all">Part 4: Transformations</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-6 min-h-screen">
+
+        <!-- ================= PART 1 CONTENT ================= -->
+        <div id="part1" class="tab-content active">
+            
+            <!-- Tip Box Part 1 -->
+            <div class="bg-indigo-100 border-l-4 border-indigo-500 text-indigo-900 p-4 mb-6 rounded-r">
+                <p class="font-bold">💡 Strategy: The "Look Right" Rule</p>
+                <p class="text-sm">Don't just look at the gap! Look at the word immediately <em>after</em> the gap. If it's a preposition (like 'on', 'in', 'at'), search the table below for the matching verb or adjective.</p>
+            </div>
+
+            <!-- Search Bar Part 1 -->
+            <div class="mb-6 flex flex-col md:flex-row gap-4 items-center">
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search (e.g., 'depend', 'make')..." 
+                    class="w-full pl-10 pr-4 py-2 border-2 border-slate-200 rounded-full focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                    <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                    <button onclick="filterCategory('all')" class="px-3 py-1 bg-slate-800 text-white rounded-full text-xs hover:bg-slate-700 transition">All</button>
+                    <button onclick="filterCategory('Verb + Preposition')" class="px-3 py-1 bg-blue-500 text-white rounded-full text-xs hover:bg-blue-600 transition">Verbs + Prep</button>
+                    <button onclick="filterCategory('Adjective + Preposition')" class="px-3 py-1 bg-green-500 text-white rounded-full text-xs hover:bg-green-600 transition">Adj + Prep</button>
+                    <button onclick="filterCategory('Verb + Noun')" class="px-3 py-1 bg-purple-500 text-white rounded-full text-xs hover:bg-purple-600 transition">Make/Do/Take</button>
+                </div>
+            </div>
+
+            <!-- The Huge Table -->
+            <div class="overflow-x-auto bg-white rounded-xl shadow-lg border border-slate-200">
+                <table class="w-full text-left border-collapse" id="collocationTable">
+                    <thead>
+                        <tr class="bg-slate-800 text-white text-sm uppercase tracking-wider">
+                            <th class="p-4 rounded-tl-xl w-1/4">Main Word</th>
+                            <th class="p-4 w-1/4">Partner</th>
+                            <th class="p-4 w-1/6 hidden md:table-cell">Type</th>
+                            <th class="p-4 rounded-tr-xl">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm md:text-base">
+                        <!-- VERBS + PREPOSITIONS -->
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Accuse</td><td class="p-4 font-semibold text-pink-600">someone OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"accused <strong>of</strong> stealing"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Apologise</td><td class="p-4 font-semibold text-pink-600">TO someone FOR</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"apologise <strong>to</strong> you <strong>for</strong> being late"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Approve</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"don't approve <strong>of</strong> my tattoo"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Believe</td><td class="p-4 font-semibold text-pink-600">IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"believe <strong>in</strong> ghosts"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Belong</td><td class="p-4 font-semibold text-pink-600">TO</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"belongs <strong>to</strong> me"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Blame</td><td class="p-4 font-semibold text-pink-600">someone FOR</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"blame me <strong>for</strong> the mistake"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Concentrate</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"concentrate <strong>on</strong> my studies"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Consist</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"consists <strong>of</strong> four parts"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Cope</td><td class="p-4 font-semibold text-pink-600">WITH</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"cope <strong>with</strong> the stress"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Depend</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"depends <strong>on</strong> the weather"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Differ</td><td class="p-4 font-semibold text-pink-600">FROM</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"differs <strong>from</strong> Spanish"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Insist</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"insisted <strong>on</strong> paying"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Prevent</td><td class="p-4 font-semibold text-pink-600">someone FROM</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"prevented us <strong>from</strong> playing"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Rely</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"rely <strong>on</strong> me"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Succeed</td><td class="p-4 font-semibold text-pink-600">IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"succeeded <strong>in</strong> passing"</td></tr>
+                        <!-- ADJECTIVES + PREPOSITIONS -->
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Afraid</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"afraid <strong>of</strong> spiders"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Aware</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"aware <strong>of</strong> the problem"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Capable</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"capable <strong>of</strong> running"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Famous</td><td class="p-4 font-semibold text-pink-600">FOR</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"famous <strong>for</strong> wine"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Fed up</td><td class="p-4 font-semibold text-pink-600">WITH</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"fed up <strong>with</strong> this rain"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Fond</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"fond <strong>of</strong> her"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Good / Bad</td><td class="p-4 font-semibold text-pink-600">AT</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"good <strong>at</strong> tennis"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Interested</td><td class="p-4 font-semibold text-pink-600">IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"interested <strong>in</strong> art"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Keen</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"keen <strong>on</strong> learning"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Similar</td><td class="p-4 font-semibold text-pink-600">TO</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"similar <strong>to</strong> mine"</td></tr>
+                        <!-- VERB + NOUN -->
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Do</td><td class="p-4 font-semibold text-pink-600">your best</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"do your best"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Do</td><td class="p-4 font-semibold text-pink-600">business</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"do business with you"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Do</td><td class="p-4 font-semibold text-pink-600">a favour</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"do me a favour"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Make</td><td class="p-4 font-semibold text-pink-600">an attempt</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"make an attempt"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Make</td><td class="p-4 font-semibold text-pink-600">a decision</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"make a decision"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Make</td><td class="p-4 font-semibold text-pink-600">an excuse</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"stop making excuses"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Make</td><td class="p-4 font-semibold text-pink-600">a living</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"make a living"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Make</td><td class="p-4 font-semibold text-pink-600">a mistake</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"make a mistake"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Take</td><td class="p-4 font-semibold text-pink-600">part IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"took part in"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Take</td><td class="p-4 font-semibold text-pink-600">place</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"takes place in the park"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Take</td><td class="p-4 font-semibold text-pink-600">advantage OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"take advantage of"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Pay</td><td class="p-4 font-semibold text-pink-600">attention TO</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"pay attention to"</td></tr>
+                    </tbody>
+                </table>
+                <div id="noResults" class="hidden p-8 text-center text-slate-500">
+                    <p class="text-lg">😕 No collocations found.</p>
+                </div>
+            </div>
+
+            <!-- AI Tip Part 1 -->
+            <div class="mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 rounded-xl shadow-lg flex items-start gap-4 transform transition hover:scale-[1.01]">
+                <div class="text-3xl bg-white/20 p-2 rounded-lg">🤖</div>
+                <div class="w-full">
+                    <h4 class="font-bold text-lg mb-1">AI Study Buddy: Collocation Generator</h4>
+                    <p class="text-sm opacity-90 mb-3">Want more practice? Copy this prompt into ChatGPT or Gemini:</p>
+                    <div class="bg-black/30 p-3 rounded-lg text-sm font-mono select-all cursor-pointer border border-white/20 hover:bg-black/40 transition">
+                        "List 5 common verbs that collocate with the preposition 'for' suitable for B2 level English, and give an example sentence for each."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PART 2 CONTENT ================= -->
+        <div id="part2" class="tab-content">
+            <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-900 p-4 mb-8 rounded-r">
+                <p class="font-bold">🧩 Strategy: The Missing Piece</p>
+                <p class="text-sm">In Part 2, the missing word is almost <strong>NEVER</strong> a noun or an adjective. It is a "grammar word". Use this checklist to identify what kind of word is missing.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">1. Relative Pronouns</h3>
+                    <p class="text-sm text-slate-500 mb-2">Used to connect clauses about people, things, or places.</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>who</strong> (for people)</li>
+                        <li><strong>which</strong> (for things)</li>
+                        <li><strong>that</strong> (for people or things)</li>
+                        <li><strong>whose</strong> (possession)</li>
+                        <li><strong>where</strong> (for places)</li>
+                        <li><strong>when</strong> (for times)</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">2. Auxiliary Verbs</h3>
+                    <p class="text-sm text-slate-500 mb-2">Often used in perfect tenses or passive voice.</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>have / has / had</strong> (Present/Past Perfect)</li>
+                        <li><strong>been</strong> (Passive or Continuous)</li>
+                        <li><strong>be / is / are / was / were</strong> (Passive)</li>
+                        <li><strong>do / does / did</strong> (Emphasis or Questions)</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">3. Prepositions & Articles</h3>
+                    <p class="text-sm text-slate-500 mb-2">Small words that show relationships.</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>of</strong> (part <em>of</em> something)</li>
+                        <li><strong>in / on / at</strong> (Time & Place)</li>
+                        <li><strong>for / since</strong> (Duration)</li>
+                        <li><strong>a / an / the</strong> (Articles)</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">4. Linkers & Contrast</h3>
+                    <p class="text-sm text-slate-500 mb-2">Used to connect ideas or show opposites.</p>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>although / though</strong> (Contrast)</li>
+                        <li><strong>despite / in spite of</strong> (Contrast + Noun)</li>
+                        <li><strong>unless</strong> (If not)</li>
+                        <li><strong>because / as / since</strong> (Reason)</li>
+                        <li><strong>so / such</strong> (Result)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-red-50 border border-red-200 p-4 rounded-lg">
+                <p class="text-red-700 font-bold">⚠️ The Negative Trap:</p>
+                <p class="text-slate-600 text-sm">Always check if the sentence needs a negative meaning to make sense. <br>
+                Example: "He studied hard, but he <strong>didn't</strong> pass the exam."</p>
+            </div>
+
+            <!-- AI Tip Part 2 -->
+            <div class="mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 rounded-xl shadow-lg flex items-start gap-4 transform transition hover:scale-[1.01]">
+                <div class="text-3xl bg-white/20 p-2 rounded-lg">🤖</div>
+                <div class="w-full">
+                    <h4 class="font-bold text-lg mb-1">AI Study Buddy: Grammar Cloze Maker</h4>
+                    <p class="text-sm opacity-90 mb-3">Make your own exercises! Copy this prompt:</p>
+                    <div class="bg-black/30 p-3 rounded-lg text-sm font-mono select-all cursor-pointer border border-white/20 hover:bg-black/40 transition">
+                        "Create a short B2 level text about [Topics: e.g., Travel, Technology] with 8 missing grammar words (articles, prepositions, auxiliaries). List the text first, and provide the answers hidden at the bottom."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PART 3 CONTENT ================= -->
+        <div id="part3" class="tab-content">
+             <div class="bg-green-100 border-l-4 border-green-500 text-green-900 p-4 mb-8 rounded-r">
+                <p class="font-bold">🏭 Strategy: The Word Factory</p>
+                <p class="text-sm">Identify the part of speech needed (Noun, Verb, Adjective, Adverb). Then, apply the correct suffix. <strong>Always check if you need a plural or a negative!</strong></p>
+            </div>
+
+            <!-- Suffix Table -->
+            <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden mb-8">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-800 text-white text-sm">
+                        <tr>
+                            <th class="p-3">Target Word</th>
+                            <th class="p-3">Common Suffixes</th>
+                            <th class="p-3">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-3 font-bold text-green-600">NOUN (Person)</td>
+                            <td class="p-3 text-slate-600">-er, -or, -ist, -ian, -ee</td>
+                            <td class="p-3 italic">Employ → Employ<strong>ee</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-green-600">NOUN (Thing)</td>
+                            <td class="p-3 text-slate-600">-tion, -ment, -ness, -ity, -ance</td>
+                            <td class="p-3 italic">Sad → Sad<strong>ness</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-purple-600">ADJECTIVE</td>
+                            <td class="p-3 text-slate-600">-ous, -y, -able, -al, -ful, -less</td>
+                            <td class="p-3 italic">Danger → Danger<strong>ous</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-orange-600">ADVERB</td>
+                            <td class="p-3 text-slate-600">-ly</td>
+                            <td class="p-3 italic">Quick → Quick<strong>ly</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Irregular Words Section -->
+            <h3 class="text-xl font-bold text-slate-800 mb-4">🚨 Common Irregular Changes (Exam Traps)</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Adjective</span>
+                    <span class="font-bold">High</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Height</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Adjective</span>
+                    <span class="font-bold">Long</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Length</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Adjective</span>
+                    <span class="font-bold">Strong</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Strength</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Adjective</span>
+                    <span class="font-bold">Wide</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Width</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Verb</span>
+                    <span class="font-bold">Choose</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Choice</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Verb</span>
+                    <span class="font-bold">Prove</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Proof</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Verb</span>
+                    <span class="font-bold">Succeed</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Success</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+                 <div class="bg-slate-100 p-3 rounded text-center">
+                    <span class="block text-xs text-slate-500">Verb</span>
+                    <span class="font-bold">Weigh</span>
+                    <span class="block text-xl">⬇</span>
+                    <span class="font-bold text-indigo-600">Weight</span>
+                    <span class="block text-xs text-slate-500">Noun</span>
+                </div>
+            </div>
+
+            <!-- AI Tip Part 3 -->
+            <div class="mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 rounded-xl shadow-lg flex items-start gap-4 transform transition hover:scale-[1.01]">
+                <div class="text-3xl bg-white/20 p-2 rounded-lg">🤖</div>
+                <div class="w-full">
+                    <h4 class="font-bold text-lg mb-1">AI Study Buddy: Word Family Explorer</h4>
+                    <p class="text-sm opacity-90 mb-3">Copy this to find all forms of a word:</p>
+                    <div class="bg-black/30 p-3 rounded-lg text-sm font-mono select-all cursor-pointer border border-white/20 hover:bg-black/40 transition">
+                        "Give me the Noun, Verb, Adjective, and Adverb forms of the word [SUCCESS] and put them in a table. Explain any irregular spelling changes."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PART 4 CONTENT ================= -->
+        <div id="part4" class="tab-content">
+             <div class="bg-purple-100 border-l-4 border-purple-500 text-purple-900 p-4 mb-8 rounded-r">
+                <p class="font-bold">🧮 Strategy: Grammar Math</p>
+                <p class="text-sm">Part 4 is like algebra. You must balance the equation: <strong>Sentence A = Sentence B</strong>. <br>Use 2–5 words. Contractions (<em>don't</em>) count as 2 words.</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- Formula 1 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 1: Comparatives</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"X is much more expensive than Y."</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"Y is <span class="bg-green-100 px-1 rounded">not as cheap as</span> X."</div>
+                    </div>
+                </div>
+
+                <!-- Formula 2 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 2: Passive Voice</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"Someone stole my bag."</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"My bag <span class="bg-green-100 px-1 rounded">was stolen by</span> someone."</div>
+                    </div>
+                </div>
+
+                 <!-- Formula 3 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 3: Reported Speech (Accusations/Apologies)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"You broke the vase!" she said. (ACCUSED)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"She <span class="bg-green-100 px-1 rounded">accused me of breaking</span> the vase."</div>
+                    </div>
+                </div>
+
+                 <!-- Formula 4 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 4: Conditionals (If / Unless)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"If you don't hurry, we'll be late." (UNLESS)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"<span class="bg-green-100 px-1 rounded">Unless you hurry</span>, we'll be late."</div>
+                    </div>
+                </div>
+
+                 <!-- Formula 5 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 5: Modals (Advice)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"You should speak to him." (BETTER)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"You <span class="bg-green-100 px-1 rounded">had better speak</span> to him."</div>
+                    </div>
+                </div>
+                 <!-- Formula 6 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 6: Too / Enough / So / Such</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"The tea is too hot to drink." (ENOUGH)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"The tea is not <span class="bg-green-100 px-1 rounded">cool enough to</span> drink."</div>
+                    </div>
+                     <div class="p-4 border-t border-slate-100 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"It was such a hot day." (SO)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"The day <span class="bg-green-100 px-1 rounded">was so hot</span>."</div>
+                    </div>
+                </div>
+                
+                 <!-- Formula 7 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 7: Speculation (Past Modals)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"I'm sure he didn't steal it." (CAN'T)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"He <span class="bg-green-100 px-1 rounded">can't have stolen</span> it."</div>
+                    </div>
+                    <div class="p-4 border-t border-slate-100 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"I'm sure he left." (MUST)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"He <span class="bg-green-100 px-1 rounded">must have left</span>."</div>
+                    </div>
+                </div>
+
+                 <!-- Formula 8 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 8: Regrets (Wish / If only)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"I'm sorry I didn't study." (WISH)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"I <span class="bg-green-100 px-1 rounded">wish I had studied</span>."</div>
+                    </div>
+                </div>
+                
+                <!-- Formula 9 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 9: Preferences (Would rather)</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"I prefer watching TV to reading." (RATHER)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"I <span class="bg-green-100 px-1 rounded">would rather watch</span> TV than read."</div>
+                    </div>
+                </div>
+
+                 <!-- Formula 10 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 10: Ability & Success</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"He finally managed to open it." (SUCCEEDED)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"He finally <span class="bg-green-100 px-1 rounded">succeeded in opening</span> it."</div>
+                    </div>
+                    <div class="p-4 border-t border-slate-100 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"It's difficult for me to see." (FIND)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"I <span class="bg-green-100 px-1 rounded">find it difficult to</span> see."</div>
+                    </div>
+                </div>
+                
+                 <!-- Formula 11 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-50 p-3 border-b border-slate-200 font-bold text-slate-700">Formula 11: Time Duration</div>
+                    <div class="p-4 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"I haven't seen her for 5 years." (SINCE)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"It's <span class="bg-green-100 px-1 rounded">been 5 years since</span> I saw her."</div>
+                    </div>
+                     <div class="p-4 border-t border-slate-100 grid md:grid-cols-2 gap-4 items-center">
+                        <div class="text-red-500 line-through text-sm md:text-base">"When did you arrive?" (LONG)</div>
+                        <div class="font-bold text-green-600 text-sm md:text-base">"How <span class="bg-green-100 px-1 rounded">long have you been</span> here?"</div>
+                    </div>
+                </div>
+
+            </div>
+
+             <!-- AI Tip Part 4 -->
+            <div class="mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 rounded-xl shadow-lg flex items-start gap-4 transform transition hover:scale-[1.01]">
+                <div class="text-3xl bg-white/20 p-2 rounded-lg">🤖</div>
+                <div class="w-full">
+                    <h4 class="font-bold text-lg mb-1">AI Study Buddy: Sentence Transformer</h4>
+                    <p class="text-sm opacity-90 mb-3">Master any pattern by asking AI this:</p>
+                    <div class="bg-black/30 p-3 rounded-lg text-sm font-mono select-all cursor-pointer border border-white/20 hover:bg-black/40 transition">
+                        "Generate 5 B2 level Key Word Transformation exercises using the pattern [Passive Voice / Reported Speech]. Include the original sentence, key word, and correct answer."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12 text-center text-sm">
+        <p>B2 Use of English Prep • Ultimate Study Guide</p>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            // Hide all content
+            const contents = document.getElementsByClassName('tab-content');
+            for (let content of contents) {
+                content.classList.remove('active');
+            }
+            // Deactivate all buttons
+            const buttons = document.getElementsByClassName('tab-btn');
+            for (let btn of buttons) {
+                btn.classList.remove('active');
+            }
+
+            // Activate selected
+            document.getElementById(tabName).classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Table Filter Logic (Part 1)
+        function filterTable() {
+            const input = document.getElementById("searchInput");
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById("collocationTable");
+            const tr = table.getElementsByTagName("tr");
+            let visibleCount = 0;
+
+            for (let i = 1; i < tr.length; i++) { 
+                let tdMain = tr[i].getElementsByTagName("td")[0];
+                let tdPart = tr[i].getElementsByTagName("td")[1];
+                if (tdMain || tdPart) {
+                    const txtValueMain = tdMain.textContent || tdMain.innerText;
+                    const txtValuePart = tdPart.textContent || tdPart.innerText;
+                    
+                    if (txtValueMain.toUpperCase().indexOf(filter) > -1 || txtValuePart.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                        visibleCount++;
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+            
+            const noResults = document.getElementById("noResults");
+            if (visibleCount === 0) {
+                noResults.classList.remove("hidden");
+            } else {
+                noResults.classList.add("hidden");
+            }
+        }
+
+        function filterCategory(category) {
+            const table = document.getElementById("collocationTable");
+            const tr = table.getElementsByTagName("tr");
+            const input = document.getElementById("searchInput");
+            input.value = ""; 
+
+            for (let i = 1; i < tr.length; i++) {
+                let tdType = tr[i].getElementsByTagName("td")[2];
+                if (tdType) {
+                    const typeText = tdType.textContent || tdType.innerText;
+                    if (category === 'all' || typeText.includes(category)) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
