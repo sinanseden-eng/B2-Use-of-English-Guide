@@ -86,7 +86,8 @@
                 <div class="flex flex-wrap gap-2 justify-center md:justify-start">
                     <button onclick="filterCategory('all')" class="px-3 py-1 bg-slate-800 text-white rounded-full text-xs hover:bg-slate-700 transition">All</button>
                     <button onclick="filterCategory('Verb + Preposition')" class="px-3 py-1 bg-blue-500 text-white rounded-full text-xs hover:bg-blue-600 transition">Verbs + Prep</button>
-                    <button onclick="filterCategory('Adjective + Preposition')" class="px-3 py-1 bg-green-500 text-white rounded-full text-xs hover:bg-green-600 transition">Adj + Prep</button>
+                    <!-- FIXED: Changed filter text to match table content 'Adj' -->
+                    <button onclick="filterCategory('Adj + Preposition')" class="px-3 py-1 bg-green-500 text-white rounded-full text-xs hover:bg-green-600 transition">Adj + Prep</button>
                     <button onclick="filterCategory('Verb + Noun')" class="px-3 py-1 bg-purple-500 text-white rounded-full text-xs hover:bg-purple-600 transition">Make/Do/Take</button>
                 </div>
             </div>
@@ -119,17 +120,23 @@
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Prevent</td><td class="p-4 font-semibold text-pink-600">someone FROM</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"prevented us <strong>from</strong> playing"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Rely</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"rely <strong>on</strong> me"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Succeed</td><td class="p-4 font-semibold text-pink-600">IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Preposition</td><td class="p-4 italic text-slate-600">"succeeded <strong>in</strong> passing"</td></tr>
+                        
                         <!-- ADJECTIVES + PREPOSITIONS -->
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Afraid</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"afraid <strong>of</strong> spiders"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Accustomed</td><td class="p-4 font-semibold text-pink-600">TO</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"accustomed <strong>to</strong> the noise"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Aware</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"aware <strong>of</strong> the problem"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Capable</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"capable <strong>of</strong> running"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Crowded</td><td class="p-4 font-semibold text-pink-600">WITH</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"room crowded <strong>with</strong> people"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Famous</td><td class="p-4 font-semibold text-pink-600">FOR</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"famous <strong>for</strong> wine"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Fed up</td><td class="p-4 font-semibold text-pink-600">WITH</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"fed up <strong>with</strong> this rain"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Fond</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"fond <strong>of</strong> her"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Good / Bad</td><td class="p-4 font-semibold text-pink-600">AT</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"good <strong>at</strong> tennis"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Interested</td><td class="p-4 font-semibold text-pink-600">IN</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"interested <strong>in</strong> art"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Keen</td><td class="p-4 font-semibold text-pink-600">ON</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"keen <strong>on</strong> learning"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Responsible</td><td class="p-4 font-semibold text-pink-600">FOR</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"responsible <strong>for</strong> the team"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Similar</td><td class="p-4 font-semibold text-pink-600">TO</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"similar <strong>to</strong> mine"</td></tr>
+                        <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Suspicious</td><td class="p-4 font-semibold text-pink-600">OF</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Adj + Preposition</td><td class="p-4 italic text-slate-600">"suspicious <strong>of</strong> strangers"</td></tr>
+                        
                         <!-- VERB + NOUN -->
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Do</td><td class="p-4 font-semibold text-pink-600">your best</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"do your best"</td></tr>
                         <tr class="group border-b border-slate-100"><td class="p-4 font-bold text-indigo-700">Do</td><td class="p-4 font-semibold text-pink-600">business</td><td class="p-4 text-xs text-slate-500 uppercase hidden md:table-cell">Verb + Noun</td><td class="p-4 italic text-slate-600">"do business with you"</td></tr>
@@ -176,12 +183,12 @@
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">1. Relative Pronouns</h3>
                     <p class="text-sm text-slate-500 mb-2">Used to connect clauses about people, things, or places.</p>
                     <ul class="list-disc list-inside space-y-2 text-slate-700">
-                        <li><strong>who</strong> (for people)</li>
-                        <li><strong>which</strong> (for things)</li>
-                        <li><strong>that</strong> (for people or things)</li>
-                        <li><strong>whose</strong> (possession)</li>
-                        <li><strong>where</strong> (for places)</li>
-                        <li><strong>when</strong> (for times)</li>
+                        <li><strong>who</strong> (for people) - "The man <strong>who</strong> lives next door."</li>
+                        <li><strong>which</strong> (for things) - "The car <strong>which</strong> I bought."</li>
+                        <li><strong>that</strong> (for people or things) - "The book <strong>that</strong> I read."</li>
+                        <li><strong>whose</strong> (possession) - "The boy <strong>whose</strong> bike was stolen."</li>
+                        <li><strong>where</strong> (for places) - "The town <strong>where</strong> I was born."</li>
+                        <li><strong>when</strong> (for times) - "The day <strong>when</strong> we met."</li>
                     </ul>
                 </div>
 
@@ -190,10 +197,10 @@
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">2. Auxiliary Verbs</h3>
                     <p class="text-sm text-slate-500 mb-2">Often used in perfect tenses or passive voice.</p>
                     <ul class="list-disc list-inside space-y-2 text-slate-700">
-                        <li><strong>have / has / had</strong> (Present/Past Perfect)</li>
-                        <li><strong>been</strong> (Passive or Continuous)</li>
-                        <li><strong>be / is / are / was / were</strong> (Passive)</li>
-                        <li><strong>do / does / did</strong> (Emphasis or Questions)</li>
+                        <li><strong>have / has / had</strong> - "She <strong>has</strong> visited Paris." / "We <strong>had</strong> already eaten."</li>
+                        <li><strong>been</strong> - "I have <strong>been</strong> working." / "The letter has <strong>been</strong> sent."</li>
+                        <li><strong>be / is / are / was / were</strong> - "The keys <strong>were</strong> lost."</li>
+                        <li><strong>do / does / did</strong> - "I <strong>do</strong> believe you." / "Only then <strong>did</strong> he realize."</li>
                     </ul>
                 </div>
 
@@ -202,10 +209,10 @@
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">3. Prepositions & Articles</h3>
                     <p class="text-sm text-slate-500 mb-2">Small words that show relationships.</p>
                     <ul class="list-disc list-inside space-y-2 text-slate-700">
-                        <li><strong>of</strong> (part <em>of</em> something)</li>
-                        <li><strong>in / on / at</strong> (Time & Place)</li>
-                        <li><strong>for / since</strong> (Duration)</li>
-                        <li><strong>a / an / the</strong> (Articles)</li>
+                        <li><strong>of</strong> - "A piece <strong>of</strong> cake."</li>
+                        <li><strong>in / on / at</strong> - "Meet <strong>at</strong> 5pm." / "<strong>On</strong> Monday."</li>
+                        <li><strong>for / since</strong> - "Living here <strong>for</strong> years."</li>
+                        <li><strong>a / an / the</strong> - "It was <strong>a</strong> beautiful day."</li>
                     </ul>
                 </div>
 
@@ -214,11 +221,11 @@
                     <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">4. Linkers & Contrast</h3>
                     <p class="text-sm text-slate-500 mb-2">Used to connect ideas or show opposites.</p>
                     <ul class="list-disc list-inside space-y-2 text-slate-700">
-                        <li><strong>although / though</strong> (Contrast)</li>
-                        <li><strong>despite / in spite of</strong> (Contrast + Noun)</li>
-                        <li><strong>unless</strong> (If not)</li>
-                        <li><strong>because / as / since</strong> (Reason)</li>
-                        <li><strong>so / such</strong> (Result)</li>
+                        <li><strong>although / though</strong> - "<strong>Although</strong> it rained, we went."</li>
+                        <li><strong>despite / in spite of</strong> - "<strong>Despite</strong> the rain, we went."</li>
+                        <li><strong>unless</strong> - "<strong>Unless</strong> you study, you'll fail."</li>
+                        <li><strong>because / as / since</strong> - "I stayed home <strong>because</strong> I was ill."</li>
+                        <li><strong>so / such</strong> - "It was <strong>so</strong> cold." / "It was <strong>such</strong> a cold day."</li>
                     </ul>
                 </div>
             </div>
